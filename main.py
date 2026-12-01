@@ -1,6 +1,7 @@
 from datetime import datetime
 import expense_functions
 
+    
 id = 1
 while True:
     print(">>>>>>EXPENSE TRACKER<<<<<<")
@@ -49,7 +50,49 @@ while True:
             print(f"EXPENSE {expense["id"]}")
             for key, value in expense.items():
                 print(f"--{key} --{value}")
-            
+    
+    elif option == 4:
+        try:
+            update_id = int(input("Enter the id of the item you want to update: "))
+        except ValueError:
+            print("Enter a valid id!!")    
+            continue
+        update_expense = expense_functions.find_expense(update_id)
+        if update_expense == None:
+            print("Expense with the id was not found, view all expenses and try again!!")
+        else:
+            for key, value in update_expense.items():
+                print(f"--{key} --{value}")
+        try:
+            field = int(input(
+                          "1. Name\n"
+                          "2. Amount\n"
+                          "3. Description\n"
+                          "4. Category\n"
+                          "Enter the field you want update(1-4)\n"))
+            if field < 1 or field > 4:
+                print("Enter a valid field(1-4)!!")
+                continue
+                    
+        except ValueError:
+            print("Enter a valid field(1-4)!!")
+            continue
+        if field == 1:
+            new_name = input("Enter the new name here: ")
+            print(expense_functions.update_field(id=update_id,field="name",new_entry=new_name))
+        elif field == 2:
+            new_amount = input("Enter the new amount here: ")
+            print(expense_functions.update_field(id=update_id,field="amount",new_entry=new_amount))    
+        elif field == 3:
+            new_desc = input("Enter the new description here: ")
+            print(expense_functions.update_field(id=update_id,field="description",new_entry=new_desc))    
+        elif field == 4:
+            new_cat = input("Enter the new category here: ")
+            print(expense_functions.update_field(id=update_id,field="category",new_entry=new_cat))    
+        
+    elif option == 5:
+        pass
+    
     elif option == 7:
         break
         
