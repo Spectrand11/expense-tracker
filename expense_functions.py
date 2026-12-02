@@ -39,3 +39,31 @@ def delete_expense(id):
             expenses.remove(expense)
             return f"Deleted successfully!!"
     return f"An expense with that id was not found!!, view all expenses and try again"
+
+def expense_analysis():
+    count = 0
+    total = 0
+    highest = expenses[0]["amount"]
+    lowest = expenses[0]["amount"]
+    high = ""
+    low = ""
+    
+    for expense in expenses:
+        count += 1
+        total += expense["amount"]
+    
+    for expense in expenses:
+        if expense["amount"] > highest:
+            highest = expense["amount"]
+            
+        
+    for expense in expenses:
+          if expense["amount"] < lowest:
+                lowest = expense["amount"]
+    
+    for expense in expenses:
+        if expense["amount"] == highest:
+            high = expense["name"]
+        if expense["amount"] == lowest:
+            low = expense["name"]
+    return high, low, total, highest, lowest, count

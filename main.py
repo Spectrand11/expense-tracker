@@ -23,8 +23,18 @@ while True:
          continue
     if option == 1:
         name = input("Enter the expense's name: ")
-        amount = input("How much did it cost? ")
+        if name.strip() == "":
+            print("Enter a valid name!!")
+            continue
+        try:
+            amount = int(input("How much did it cost? "))
+        except ValueError:
+            print("Enter a valid amount!!")
+            continue
         description = input("Enter the expense's description: ")
+        if description.strip() == "":
+            print("Enter a valid description!!")
+            continue
         parse =  input("Enter the date it was logged in format YYYY-MM-DD: ")
         try:
             date = datetime.strptime(parse, "%Y-%m-%d")
@@ -32,9 +42,11 @@ while True:
             print("Invalid date!!, enter the date it was logged in format YYYY-MM-DD")
             continue
         category = input("Enter the expense's category: ")
+        if category.strip == "":
+            print("Enter a valid category!!")
+            continue
         expense_id = id
         id += 1
-        
         print(expense_functions.add_expense(name=name,amount=amount,date=date,id=expense_id,description=description,category=category))
     elif option == 2:
         expenses = expense_functions.view_expenses()
@@ -60,6 +72,7 @@ while True:
         update_expense = expense_functions.find_expense(update_id)
         if update_expense == None:
             print("Expense with the id was not found, view all expenses and try again!!")
+            continue
         else:
             for key, value in update_expense.items():
                 print(f"--{key} --{value}")
@@ -69,7 +82,7 @@ while True:
                           "2. Amount\n"
                           "3. Description\n"
                           "4. Category\n"
-                          "Enter the field you want update(1-4)\n"))
+                          "Enter the field you want update(1-4): "))
             if field < 1 or field > 4:
                 print("Enter a valid field(1-4)!!")
                 continue
@@ -81,8 +94,12 @@ while True:
             new_name = input("Enter the new name here: ")
             print(expense_functions.update_field(id=update_id,field="name",new_entry=new_name))
         elif field == 2:
-            new_amount = input("Enter the new amount here: ")
-            print(expense_functions.update_field(id=update_id,field="amount",new_entry=new_amount))    
+            try:
+                new_amount = int(input("Enter the new amount here: "))
+                print(expense_functions.update_field(id=update_id,field="amount",new_entry=new_amount))    
+            except ValueError:
+                print("Enter a valid amount!!")
+                continue
         elif field == 3:
             new_desc = input("Enter the new description here: ")
             print(expense_functions.update_field(id=update_id,field="description",new_entry=new_desc))    
@@ -91,8 +108,30 @@ while True:
             print(expense_functions.update_field(id=update_id,field="category",new_entry=new_cat))    
         
     elif option == 5:
-        pass
-    
+        try:
+            delete_id = int(input("Enter the id of the item you want to delete: "))
+        except ValueError:
+            print("Enter a valid id!!")
+            continue
+        try:
+            action = int(input("Do you want to proceed with deleting this activity, enter 1 if yes and 2 if no: "))
+        except ValueError:
+            print("Enter 1 if yes and 2 if no!!")
+        if action < 1 or action > 2:
+            print("Enter 1 if yes and 2 if no!!")
+        elif action == 2:
+            continue
+        else:
+            print(expense_functions.delete_expense(delete_id))
+            
+            
+    elif option == 6:
+        high_name, low_name, total, maximum, minimum, count = expense_functions.expense_analysis()
+        
+        print(f"1, Total amount: {total}\n"
+              f"2. Highest amount --{high_name}: {maximum}\n"
+              f"3. Lowest amount --{low_name}: {minimum}\n"
+              f"4. Number of expenses: {count}")
     elif option == 7:
         break
         
