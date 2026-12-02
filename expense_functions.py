@@ -41,6 +41,8 @@ def delete_expense(id):
     return f"An expense with that id was not found!!, view all expenses and try again"
 
 def expense_analysis():
+    if expenses == []:
+        return 0,0,0,0,0,0
     count = 0
     total = 0
     highest = expenses[0]["amount"]

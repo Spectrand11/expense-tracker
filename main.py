@@ -15,7 +15,7 @@ while True:
           f"7. Exit")
     try:
         option = int(input("Select an option from the menu(1-7): "))
-        if option < 1 or option > 6:
+        if option < 1 or option > 7:
             print("Enter a valid option from menu(1-7!!)")
             continue
     except ValueError:
@@ -42,7 +42,7 @@ while True:
             print("Invalid date!!, enter the date it was logged in format YYYY-MM-DD")
             continue
         category = input("Enter the expense's category: ")
-        if category.strip == "":
+        if category.strip() == "":
             print("Enter a valid category!!")
             continue
         expense_id = id
