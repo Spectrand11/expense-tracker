@@ -19,3 +19,14 @@ Thumbs.db
 
 # Environment variables & secrets
 .env
+
+# Test & coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Packaging
+build/
+dist/
+*.egg-info/

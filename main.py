@@ -132,6 +132,8 @@ while True:
               f"2. Highest amount --{high_name}: {maximum}\n"
               f"3. Lowest amount --{low_name}: {minimum}\n"
               f"4. Number of expenses: {count}")
+        
+    
     elif option == 7:
         break
         
