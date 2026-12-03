@@ -1,7 +1,8 @@
 from datetime import datetime
 import expense_functions
+import storage
 
-    
+expense_functions.expenses = storage.load_expense()    
 id = 1
 while True:
     print(">>>>>>EXPENSE TRACKER<<<<<<")
@@ -135,6 +136,7 @@ while True:
         
     
     elif option == 7:
+        print(storage.save_expense(expense_functions.expenses))
         break
         
                
