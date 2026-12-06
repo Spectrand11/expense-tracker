@@ -1,1 +1,34 @@
-[]
+[
+    {
+        "id": 2,
+        "name": "gggg",
+        "amount": 2000,
+        "description": "gggg",
+        "category": "gggg",
+        "date": "2020-10-12"
+    },
+    {
+        "id": 3,
+        "name": "rr",
+        "amount": 3000,
+        "description": "rr",
+        "category": "dddd",
+        "date": "1220-10-20"
+    },
+    {
+        "id": 4,
+        "name": "ggg",
+        "amount": 50000,
+        "description": "fgg",
+        "category": "gg",
+        "date": "2010-09-08"
+    },
+    {
+        "id": 5,
+        "name": "ddd",
+        "amount": 5555,
+        "description": "ddd",
+        "category": "dd",
+        "date": "2027-09-08"
+    }
+]
