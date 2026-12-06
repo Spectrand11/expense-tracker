@@ -10,11 +10,11 @@ if expenses == None:
 else:
     expense_functions.expenses = expenses
 
-id = 1
+next_id = 1
 
 for expense in expense_functions.expenses:
-    if expense["id"] >= id:
-        id = expense["id"] +1
+    if expense["id"] >= next_id:
+        next_id = expense["id"] +1
 
 while True:
     print(">>>>>>EXPENSE TRACKER<<<<<<")
@@ -50,7 +50,7 @@ while True:
             continue
         parse =  input("Enter the date it was logged in format YYYY-MM-DD: ")
         try:
-            date = datetime.strptime(parse, "%Y-%m-%d")
+            date = datetime.strptime(parse, "%Y-%m-%d").strftime("%Y-%m-%d")
         except ValueError:
             print("Invalid date!!, enter the date it was logged in format YYYY-MM-DD")
             continue
@@ -58,8 +58,8 @@ while True:
         if category.strip() == "":
             print("Enter a valid category!!")
             continue
-        expense_id = id
-        id += 1
+        expense_id = next_id
+        next_id += 1
         print(expense_functions.add_expense(name=name,amount=amount,date=date,id=expense_id,description=description,category=category))
     elif option == 2:
         expenses = expense_functions.view_expenses()
@@ -130,6 +130,7 @@ while True:
             action = int(input("Do you want to proceed with deleting this activity, enter 1 if yes and 2 if no: "))
         except ValueError:
             print("Enter 1 if yes and 2 if no!!")
+            continue
         if action < 1 or action > 2:
             print("Enter 1 if yes and 2 if no!!")
         elif action == 2:
