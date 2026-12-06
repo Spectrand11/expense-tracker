@@ -1,9 +1,21 @@
 from datetime import datetime
 import expense_functions
 import storage
+import sys
 
-expense_functions.expenses = storage.load_expense()    
+expenses = storage.load_expense()    
+if expenses == None:
+    print("Malformed data records!!")
+    sys.exit()
+else:
+    expense_functions.expenses = expenses
+
 id = 1
+
+for expense in expense_functions.expenses:
+    if expense["id"] >= id:
+        id = expense["id"] +1
+
 while True:
     print(">>>>>>EXPENSE TRACKER<<<<<<")
     print(">>>>>>TRACK YOUR DAILY EXPENSES USING THIS PROGRAM<<<<<<<")
@@ -134,6 +146,7 @@ while True:
               f"3. Lowest amount --{low_name}: {minimum}\n"
               f"4. Number of expenses: {count}")
         
+    
     
     elif option == 7:
         print(storage.save_expense(expense_functions.expenses))
